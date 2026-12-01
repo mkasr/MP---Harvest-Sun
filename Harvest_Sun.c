@@ -2,7 +2,10 @@
 #include <stdlib.h>
 
 void options(int *day, int *gold, int *energy, int *hunger, int *gameLoop,
-             int *plots, int *tilledPlots, int *tomatoes, int *corn, int *strwbrys);
+             int *plots, int *tilledPlots,
+             int *sd_Tmatoes, int *sd_Corn, int *sd_Strwbrys,
+             int *plot_Tmatoes, int *plot_Corn, int *plot_Strwbrys,
+             int *tmatoes, int *corn, int *strwbrys);
 
 void goHome(int *day, int *gold, int *energy, int *hunger, int *gameLoop) {
     if (*gold >= 10) {
@@ -18,23 +21,26 @@ void goHome(int *day, int *gold, int *energy, int *hunger, int *gameLoop) {
     }
 }
 
-void goFarm(int *day, int *gold, int *energy, int *hunger,
-            int *plots, int *tilledPlots, int *tomatoes, int *corn, int *strwbrys) {
-    int action = 0;
 
-    while (action != 7 && *energy > 0) {
+void goFarm(int *day, int *gold, int *energy, int *hunger,
+            int *plots, int *tilledPlots,
+            int *sd_Tmatoes, int *sd_Corn, int *sd_Strwbrys,
+            int *plot_Tmatoes, int *plot_Corn, int *plot_Strwbrys,
+            int *tmatoes, int *corn, int *strwbrys) {
+    int action = 0;
+	
+    while (action != 5 && *energy > 0) {
+		system("cls");
         printf("\nYou went to the Farm!\n"
                "Available Plots: %d | Tilled Plots: %d | Energy: %d\n"
                "Crops -> Tomatoes: %d | Corn: %d | Strawberries: %d\n\n",
-               *plots, *tilledPlots, *energy, *tomatoes, *corn, *strwbrys);
+               *plots, *tilledPlots, *energy, *tmatoes, *corn, *strwbrys);
 
         printf("[1] Till plots\n"
                "[2] Sow Seeds\n"
                "[3] Water Crops\n"
                "[4] Harvest Crops\n"
-               "[5] Buy Seeds\n"
-               "[6] Sell Crops\n"
-               "[7] Leave Farm\n"
+               "[5] Leave Farm\n"
                "Choose action: ");
 
         if (scanf(" %d", &action) != 1) {
@@ -43,19 +49,29 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
         }
 
         switch (action) {
-            case 1:
-                if (*plots > 0 && *energy >= 2) {
-                    *plots -= 1;
-                    *tilledPlots += 1;
-                    *energy -= 2;
-                    printf("You tilled 1 plot.\n");
+            case 1: {
+                int plotsTill;
+                printf("How many plots would you like to till? ");
+                if (scanf("%d", &plotsTill) != 1) {
+                    while (getchar() != '\n');
+                    printf("Invalid input.\n");
+                    break;
+                }
+                if (plotsTill > 0 && *plots >= plotsTill && *energy >= plotsTill) {
+                    *plots -= plotsTill;
+                    *tilledPlots += plotsTill;
+                    *energy -= plotsTill;
+                    system("cls");
+                    printf("You tilled %d plots.\n", plotsTill);
                 } else {
+                    system("cls");
                     printf("Not enough available plots or energy.\n");
                 }
                 break;
-            case 2:
-                printf("Sow Seeds action selected.\n");
-                break;
+            }
+            case 2: {
+                int sowSeeds;
+            }
             case 3:
                 printf("Water Crops action selected.\n");
                 break;
@@ -63,13 +79,8 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
                 printf("Harvest Crops action selected.\n");
                 break;
             case 5:
-                printf("Buy Seeds action selected.\n");
-                break;
-            case 6:
-                printf("Sell Crops action selected.\n");
-                break;
-            case 7:
-                printf("Leaving the farm...\n");
+				system("cls");
+                printf("You left the farm!\n");
                 break;
             default:
                 printf("Invalid choice. Try again.\n");
@@ -82,8 +93,15 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
     }
 }
 
-void goShop(int *gold) {
-    printf("\nYou went Shopping! (Current Gold: %d)\n", *gold);
+void goShop(int *gold,
+            int *sd_Tmatoes, int *sd_Corn, int *sd_Strwbrys,
+            int *tmatoes, int *corn, int *strwbrys) {
+	system("cls");
+    printf("\nYou're in the Shop! (Current Gold: %d)\n", *gold);
+    printf("Seed Bags           -> Tomatoes: %d | Corn: %d | Strawberries: %d\n",
+           *sd_Tmatoes, *sd_Corn, *sd_Strwbrys);
+    printf("Harvested Crops     -> Tomatoes: %d | Corn: %d | Strawberries: %d\n",
+           *tmatoes, *corn, *strwbrys);
 }
 
 void quit(int *gameLoop) {
@@ -92,7 +110,10 @@ void quit(int *gameLoop) {
 }
 
 void options(int *day, int *gold, int *energy, int *hunger, int *gameLoop,
-             int *plots, int *tilledPlots, int *tomatoes, int *corn, int *strwbrys) {
+             int *plots, int *tilledPlots,
+             int *sd_Tmatoes, int *sd_Corn, int *sd_Strwbrys,
+             int *plot_Tmatoes, int *plot_Corn, int *plot_Strwbrys,
+             int *tmatoes, int *corn, int *strwbrys) {
     int choice;
 
     printf("\nWhat would you like to do?\n"
@@ -112,10 +133,14 @@ void options(int *day, int *gold, int *energy, int *hunger, int *gameLoop,
             goHome(day, gold, energy, hunger, gameLoop);
             break;
         case 2:
-            goFarm(day, gold, energy, hunger, plots, tilledPlots, tomatoes, corn, strwbrys);
+            goFarm(day, gold, energy, hunger, plots, tilledPlots,
+                   sd_Tmatoes, sd_Corn, sd_Strwbrys,
+                   plot_Tmatoes, plot_Corn, plot_Strwbrys,
+                   tmatoes, corn, strwbrys);
             break;
         case 3:
-            goShop(gold);
+            goShop(gold, sd_Tmatoes, sd_Corn, sd_Strwbrys,
+                   tmatoes, corn, strwbrys);
             break;
         case 0:
             quit(gameLoop);
@@ -147,9 +172,19 @@ int main() {
     // Farm stats
     int plots = 30;
     int tilledPlots = 0;
-    int tomatoes = 0;
-    int corn = 0;
-    int strwbrys = 0;
+
+    // Bag of seeds
+    int sd_Tmatoes = 0;
+    int sd_Corn = 0;
+    int sd_Strwbrys = 0;
+
+    // Amount of plots per crop
+    int plot_Tmatoes = 0;
+    int plot_Corn = 0;
+    int plot_Strwbrys = 0;
+
+    // Harvested crops
+    int tmatoes = 0, corn = 0, strwbrys = 0;
 
     gameStart(&day, &gold, &energy, &hunger);
 
@@ -162,7 +197,10 @@ int main() {
         printf("\n--- Main Status ---\nDay: %d | Gold: %d | Energy: %d | Hunger: %d/3\n",
                day, gold, energy, hunger);
         options(&day, &gold, &energy, &hunger, &gameLoop,
-                &plots, &tilledPlots, &tomatoes, &corn, &strwbrys);
+                &plots, &tilledPlots,
+                &sd_Tmatoes, &sd_Corn, &sd_Strwbrys,
+                &plot_Tmatoes, &plot_Corn, &plot_Strwbrys,
+                &tmatoes, &corn, &strwbrys);
     }
 
     if (hunger <= 0) {

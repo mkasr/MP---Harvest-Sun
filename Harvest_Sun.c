@@ -13,6 +13,7 @@ void goHome(int *day, int *gold, int *energy, int *hunger, int *gameLoop) {
         *day += 1;
         printf("\nNot enough gold for a full rest! Hunger decreased by 1.\n");
     }
+	
 }
 
 void goFarm(int *day, int *gold, int *energy, int *hunger,
@@ -168,7 +169,8 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
                             *energy -= *plot_Tmatoes;
                             *day_Tmatoes += 1;
                             tmatoes_watered = 1;
-							
+							system("cls");
+							printf("You watered your tomatoes!");
 							
                         } else if (tmatoes_watered != 0) {
                             system("cls");
@@ -184,6 +186,9 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
                             *energy -= *plot_Corn;
                             *day_Corn += 1;
                             corn_watered = 1;
+							system("cls");
+							printf("You watered your corn!");
+							
                         } else if (corn_watered != 0) {
                             system("cls");
                             printf("You already watered your corn!");
@@ -198,6 +203,9 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
                             *energy -= *plot_Strwbrys;
                             *day_Strwbrys += 1;
                             strwbrys_watered = 1;
+							system("cls");
+							printf("You watered your strawberries!");
+							
                         } else if (strwbrys_watered != 0) {
                             system("cls");
                             printf("You already watered your strawberries!");
@@ -213,7 +221,65 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
                 break;
             }
             case 4:
-                printf("Harvest Crops action selected.\n");
+				int harvestChoice = 0;
+				
+                printf("Which crop would you like to harvest?\n"
+				       "[1] Tomatoes\n"
+					   "[2] Corn\n"
+					   "[3] Strawberries\n"
+					   "[4] Exit\n\n");
+				while(harvestChoice != 4){
+					switch(harvestChoice){
+						case 1:
+							if (*day_Tmatoes >= 4 && *energy >= *plot_Tmatoes){
+								*energy -= *plot_Tmatoes;
+								*tmatoes = *plot_Tmatoes;
+								*day_Tmatoes = 0;
+								*tilledPlots += *plot_Tmatoes;
+								
+								system("cls");
+								printf("You harvested %d tomatoes!", *tmatoes);
+							}
+							else if (*energy < *plot_Tmatoes){
+								printf("Insufficient energy!");
+							}
+							else{printf("Harvest not ready!");}
+							break;
+						case 2:
+							if (*day_Corn >= 6 && *energy >= *plot_Corn){
+								*energy -= *plot_Corn;
+								*corn = *plot_Corn;
+								*day_Corn = 0;
+								*tilledPlots += *plot_Corn;
+								
+								system("cls");
+								printf("You harvested %d corn!", *corn);
+							}
+							else if (*energy < *plot_Corn){
+								printf("Insufficient energy!");
+							}
+							else{printf("Harvest not ready!");}
+							break;
+						case 3:
+							if (*day_Strwbrys >= 8 && *energy >= *plot_Strwbrys){
+								*energy -= *plot_Strwbrys;
+								*strwbrys = *plot_Strwbrys;
+								*day_Strwbrys = 0;
+								*tilledPlots += *plot_Strwbrys;
+								
+								system("cls");
+								printf("You harvested %d strwbrys!", *strwbrys);
+							}
+							else if (*energy < *plot_Strwbrys){
+								printf("Insufficient energy!");
+							}
+							else{printf("Harvest not ready!");}
+						case 4:
+						default:
+							printf("Invalid option!");
+							break;
+					}
+				}
                 break;
             case 5:
                 system("cls");

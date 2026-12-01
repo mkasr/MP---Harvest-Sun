@@ -96,14 +96,107 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
 void goShop(int *gold,
             int *sd_Tmatoes, int *sd_Corn, int *sd_Strwbrys,
             int *tmatoes, int *corn, int *strwbrys) {
+	int choice = 0;
+	
 	system("cls");
-    printf("\nYou're in the Shop! (Current Gold: %d)\n", *gold);
-    printf("Seed Bags           -> Tomatoes: %d | Corn: %d | Strawberries: %d\n",
-           *sd_Tmatoes, *sd_Corn, *sd_Strwbrys);
-    printf("Harvested Crops     -> Tomatoes: %d | Corn: %d | Strawberries: %d\n",
-           *tmatoes, *corn, *strwbrys);
+	while(choice != 3){
+		printf("\nYou're in the Shop! (Current Gold: %d)\n", *gold);
+		printf("Seed Bags           -> Tomatoes: %d | Corn: %d | Strawberries: %d\n",
+			   *sd_Tmatoes, *sd_Corn, *sd_Strwbrys);
+		printf("Harvested Crops     -> Tomatoes: %d | Corn: %d | Strawberries: %d\n\n\n",
+			   *tmatoes, *corn, *strwbrys);
+		printf("What would you like to do?\n"
+			   "[1] Buy Seeds\n"
+			   "[2] Sell Seeds\n"
+			   "[3] Leave Shop \n"
+			   "Choose action: ");
+		scanf("%d", &choice);
+		
+		
+		switch (choice){
+			case 1: //Buying Option
+				int buyQuant = 0; //amount of bag of seeds to be bought
+				int buyChoice = 0;
+				while(buyChoice != 4){
+					printf("\nYou're in the Shop! (Current Gold: %d)\n", *gold);
+					printf("Seed Bags           -> Tomatoes: %d | Corn: %d | Strawberries: %d\n",
+					*sd_Tmatoes, *sd_Corn, *sd_Strwbrys);
+					printf("Harvested Crops     -> Tomatoes: %d | Corn: %d | Strawberries: %d\n\n",
+					*tmatoes, *corn, *strwbrys);
+					
+					printf("What bag of seeds would you like to buy?\n"
+						   "[1] Tomato (3 gold per bag)\n"
+						   "[2] Corn (5 gold per bag)\n"
+						   "[3] Strawberry (7 gold per bag)\n"
+						   "[4] (Exit)\n");
+					scanf("%d", &buyChoice);
+					
+					switch(buyChoice){
+						case 1: // Buying Tomatoes
+							printf("How many bags of tomato seeds would you like to buy?: ");
+							scanf("%d", &buyQuant);
+							
+							if (buyQuant*3 <= *gold){
+								*gold -= buyQuant*3;
+								*sd_Tmatoes += buyQuant;
+								system("cls");
+								printf("[-%d] gold | You have bought %d bags of tomato seeds.\n\n", *gold, buyQuant); 
+							}
+							else{
+								system("cls");
+								printf("Insufficient amount of gold!\n\n");
+							}
+							break;
+							
+						case 2: // Buying Corn
+							printf("How many bags of corn seeds would you like to buy?: ");
+							scanf("%d", &buyQuant);
+							
+							if (buyQuant*5 <= *gold){
+								*gold -= buyQuant*5;
+								*sd_Corn += buyQuant;
+								system("cls");		
+								printf("[-%d] gold | You have bought %d bags of corn seeds.\n\n", *gold, buyQuant);
+							}
+							else{
+								system("cls");
+								printf("Insufficient amount of gold!");
+							}
+							break;
+							
+						case 3: // Buying Strawberries
+							printf("How many bags of strawberry seeds would you like to buy?: ");
+							scanf("%d", &buyQuant);
+							
+							if (buyQuant*7 <= *gold){
+								*gold -= buyQuant*7;
+								*sd_Corn += buyQuant;
+								system("cls");
+								printf("[-%d] gold | You have bought %d bags of strawberry seeds.\n\n", *gold, buyQuant);
+							}
+							else{
+								system("cls");
+								printf("Insufficient amount of gold!");
+							}
+							break;
+							
+						default:
+							printf("Invalid option!");
+							break;
+					}
+				}
+				break;
+			case 2: // Selling Option
+				break;
+			case 3: // Leaving Shop and Returning to Menu
+				break;
+			default:
+				printf("Invalid option chosen!\n");
+				break;
+		}
+	}
 }
-
+	
 void quit(int *gameLoop) {
     *gameLoop = 0;
     printf("\nExiting Game!\n");

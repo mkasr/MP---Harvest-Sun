@@ -238,7 +238,7 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
 								*tilledPlots += *plot_Tmatoes;
 								
 								system("cls");
-								printf("You harvested %d tomatoes!", *tmatoes);
+								printf("You harvested %d kilos of tomatoes!", *tmatoes);
 							}
 							else if (*energy < *plot_Tmatoes){
 								printf("Insufficient energy!");
@@ -253,7 +253,7 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
 								*tilledPlots += *plot_Corn;
 								
 								system("cls");
-								printf("You harvested %d corn!", *corn);
+								printf("You harvested %d kilos of corn!", *corn);
 							}
 							else if (*energy < *plot_Corn){
 								printf("Insufficient energy!");
@@ -268,7 +268,7 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
 								*tilledPlots += *plot_Strwbrys;
 								
 								system("cls");
-								printf("You harvested %d strwbrys!", *strwbrys);
+								printf("You harvested %d kilos of strwbrys!", *strwbrys);
 							}
 							else if (*energy < *plot_Strwbrys){
 								printf("Insufficient energy!");
@@ -389,9 +389,70 @@ void goShop(int *gold,
                 }
                 break;
             }
-            case 2: // Selling Option
+            case 2: {// Selling Option
+				int sellChoice = 0;
+				int sellQuant = 0;
+				
+				while (sellChoice != 4){
+					printf("What would you like to sell?"
+						   "[1] Tomato\n"
+						   "[2] Corn\n"
+						   "[3] Strawberry\n"
+						   "[4] (Exit)\n");
+					scanf("%d", &sellChoice);
+					
+					printf("How much would you like to sell?");
+					scanf("%d", &sellQuant);
+					
+					switch(sellChoice){
+						case 1:
+							if(sellQuant <= *tmatoes){
+								*tmatoes -= sellQuant;
+								*gold += sellQuant*4;
+								
+								system("cls");
+								printf("You sold %d kilos of tomatoes", *tmatoes);
+							}
+							else{printf("You don't have enough crop to sell!");}
+							
+							break;
+						case 2:
+							if(sellQuant <= *corn){
+								*corn -= sellQuant;
+								*gold += sellQuant*4;
+								
+								system("cls");
+								printf("You sold %d kilos of corn", *corn);
+							}
+							else{
+							printf("You don't have enough crop to sell!");
+							}
+							
+							break;
+						case 3:
+							if(sellQuant <= *strwbrys){
+								*strwbrys -= sellQuant;
+								*gold += sellQuant*4;
+								
+								system("cls");
+								printf("You sold %d kilos of strawberries", *strwbrys);
+							}
+							else{printf("You don't have enough crop to sell!");}
+							
+							break;
+						case 4:
+							break;
+						default:
+							printf("Invalid option!");
+							break;
+							}
+					
+						}	
+				}
                 break;
             case 3: // Leaving Shop and Returning to Menu
+				system("cls");
+				printf("You left the Shop!");
                 break;
             default:
                 printf("Invalid option chosen!\n");

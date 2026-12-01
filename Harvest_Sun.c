@@ -29,10 +29,14 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
 
     while (action != 5 && *energy > 0) {
         printf("\nYou went to the Farm!\n"
-               "Available Plots: %d | Tilled Plots: %d | Energy: %d\n"
-               "Planted Crops -> Tomatoes: %d | Corn: %d | Strawberries: %d\n"
+			   "Available Plots: %d | Tilled Plots: %d | Energy: %d\n"
+			   "Seed Bags       -> Tomatoes: %d | Corn: %d | Strawberries: %d\n"
+			   "Planted Crops   -> Tomatoes: %d | Corn: %d | Strawberries: %d\n"
 			   "Harvested Crops -> Tomatoes: %d | Corn: %d | Strawberries: %d\n\n",
-               *plots, *tilledPlots, *energy, *plot_Tmatoes, *plot_Corn, *plot_Strwbrys, *tmatoes, *corn, *strwbrys);
+			   *plots, *tilledPlots, *energy,
+			   *sd_Tmatoes, *sd_Corn, *sd_Strwbrys,
+			   *plot_Tmatoes, *plot_Corn, *plot_Strwbrys,
+			   *tmatoes, *corn, *strwbrys);
 
         printf("[1] Till plots\n"
                "[2] Sow Seeds\n"
@@ -147,7 +151,7 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
                         }
                         break;
 
-                    case 4: // Invalid option
+                    default: // Invalid option
                         system("cls");
                         printf("Inavlid option!\n");
                         break;
@@ -223,12 +227,15 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
             case 4:
 				int harvestChoice = 0;
 				
-                printf("Which crop would you like to harvest?\n"
+                
+				while(harvestChoice != 4){
+					
+					printf("Which crop would you like to harvest?\n"
 				       "[1] Tomatoes\n"
 					   "[2] Corn\n"
 					   "[3] Strawberries\n"
 					   "[4] Exit\n\n");
-				while(harvestChoice != 4){
+					scanf("%d", &harvestChoice);
 					switch(harvestChoice){
 						case 1:
 							if (*day_Tmatoes >= 4 && *energy >= *plot_Tmatoes){
@@ -275,6 +282,7 @@ void goFarm(int *day, int *gold, int *energy, int *hunger,
 							}
 							else{printf("Harvest not ready!");}
 						case 4:
+							break;
 						default:
 							printf("Invalid option!");
 							break;
@@ -394,14 +402,18 @@ void goShop(int *gold,
 				int sellQuant = 0;
 				
 				while (sellChoice != 4){
-					printf("What would you like to sell?"
+					printf("\nYou're selling your crops! (Current Gold: %d)\n", *gold);
+					printf("Harvested Crops     -> Tomatoes: %d | Corn: %d | Strawberries: %d",
+					*tmatoes, *corn, *strwbrys);
+
+					printf("\n\nWhat would you like to sell?\n"
 						   "[1] Tomato\n"
 						   "[2] Corn\n"
 						   "[3] Strawberry\n"
 						   "[4] (Exit)\n");
 					scanf("%d", &sellChoice);
 					
-					printf("How much would you like to sell?");
+					printf("\nHow much would you like to sell?\n");
 					scanf("%d", &sellQuant);
 					
 					switch(sellChoice){
@@ -419,7 +431,7 @@ void goShop(int *gold,
 						case 2:
 							if(sellQuant <= *corn){
 								*corn -= sellQuant;
-								*gold += sellQuant*4;
+								*gold += sellQuant*7;
 								
 								system("cls");
 								printf("You sold %d kilos of corn", *corn);
@@ -432,7 +444,7 @@ void goShop(int *gold,
 						case 3:
 							if(sellQuant <= *strwbrys){
 								*strwbrys -= sellQuant;
-								*gold += sellQuant*4;
+								*gold += sellQuant*10;
 								
 								system("cls");
 								printf("You sold %d kilos of strawberries", *strwbrys);
